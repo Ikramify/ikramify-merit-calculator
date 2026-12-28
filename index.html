@@ -133,6 +133,88 @@ footer p{color:#A9C6BB;font-size:14px}
 @media(max-width:960px){.hero-grid,.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}
 .menu-btn{display:block}.nav-links{display:none;position:absolute;top:76px;left:16px;right:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;flex-direction:column;align-items:stretch;box-shadow:var(--shadow)}
 .nav-links.open{display:flex}.nav-links a{padding:13px 16px}section{padding-top:56px}.card{padding:24px}}
+
+/* Alignment & text polish */
+img{max-width:100%;height:auto}
+.brand{min-width:0;flex-shrink:1}.brand img{flex:0 0 auto}.brand>span{min-width:0}
+.brand b{white-space:nowrap}.brand small{display:block;white-space:nowrap}
+.nav-links{flex-shrink:0}.nav-links a{white-space:nowrap}
+.menu-btn{flex:0 0 auto;line-height:1}
+h1,h2,h3,p,li{overflow-wrap:break-word}
+.lead,.sec-head p{line-height:1.7}
+.btn{justify-content:center;text-align:center;line-height:1.35;min-height:50px}
+.trust span{line-height:1.4;text-align:center}
+.hero-card h3,.hero-card p,.grade{text-align:center}
+.hero-rows div{align-items:center;gap:14px}.hero-rows b{white-space:nowrap}
+.grid>*,.row>*,.row3>*,.steps>*,.foot-grid>*{min-width:0}
+input{min-width:0}
+label{line-height:1.45}
+.preset{line-height:1.45;min-height:74px}
+.preset b,.preset span{overflow-wrap:break-word}
+.check{align-items:center}.check input{flex:0 0 auto;margin:0}
+.ring .val,.mini-ring div{padding:0 18px}
+.bar-row .lab{align-items:baseline}.bar-row .lab span{min-width:0}.bar-row .lab b{white-space:nowrap;flex:0 0 auto}
+.tier>div{min-width:0}.tier b,.tier small{line-height:1.45}
+#compareOut{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#compareOut table{min-width:560px}
+th,td{vertical-align:middle;white-space:nowrap}
+.faq-q{align-items:center;line-height:1.5}.faq-q:after{flex:0 0 auto}
+.faq-a{line-height:1.7}
+.formula code{white-space:pre-wrap;word-break:break-word;line-height:1.6}
+footer .brand{align-items:center}
+.toast{max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
+.big{line-height:1.2}
+#revOut{line-height:1.75}
+@media(max-width:1120px){
+ .brand b{font-size:18px}.brand small{font-size:9.5px;letter-spacing:.12em}
+ .brand img{width:44px;height:44px}
+ .nav-links a{font-size:13.5px;padding:8px 10px}
+}
+@media(max-width:960px){
+ .header-in{gap:12px}
+ .hero{padding-top:52px}
+ .hero-card:before{inset:10px -8px -10px 10px}
+ .sec-head{margin-bottom:26px}
+}
+@media(max-width:640px){
+ html{scroll-padding-top:84px}
+ section{padding-top:52px}
+ .header-in{height:70px}
+ .brand{gap:10px}.brand img{width:42px;height:42px;border-radius:12px}
+ .brand b{font-size:16.5px;white-space:normal;line-height:1.15}
+ .brand small{font-size:8.5px;letter-spacing:.11em}
+ .menu-btn{width:44px;height:44px}
+ .nav-links{top:70px;left:12px;right:12px}
+ h1{font-size:clamp(36px,11vw,48px)}
+ h2{font-size:clamp(28px,8vw,36px)}
+ .lead{font-size:16.5px}
+ .cta-row .btn{flex:1 1 160px}
+ .trust span{flex:1 1 140px}
+ .hero-card{padding:24px 20px;border-radius:26px}
+ .mini-ring{width:168px;height:168px}.mini-ring b{font-size:36px}
+ .card{padding:22px 18px;border-radius:24px}
+ .row{gap:10px}.row3{gap:8px}
+ label{font-size:10.5px;letter-spacing:.05em;min-height:30px;display:flex;align-items:flex-end}
+ .check label,.check{min-height:0}
+ .presets{grid-template-columns:1fr 1fr;gap:9px}
+ .preset{padding:12px;min-height:70px}
+ .btns .btn{flex:1 1 150px;padding:13px 16px}
+ .ring{width:196px;height:196px}.ring .val b{font-size:42px}
+ .tier{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
+ .step{padding:22px}
+ .formula{padding:22px}
+ .faq-q{padding:17px 18px}.faq-a{padding:0 18px 18px}
+ footer{padding-top:44px}
+ .big{font-size:30px}
+}
+@media(max-width:380px){
+ .brand small{display:none}
+ .brand b{font-size:15.5px}
+ .row{grid-template-columns:1fr 1fr;gap:8px}
+ .presets{grid-template-columns:1fr 1fr}
+ .btns .btn{flex-basis:100%}
+ .hero-rows div{padding:10px 12px;font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <header><div class="wrap header-in">
