@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IkramiFy Merit Calculator — University Aggregate & Admission Chance</title>
+<meta name="description" content="Calculate university aggregate merit, required entry test marks, and admission chances. Free tool by IkramiFy.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#111827;--panel:#171F2E;--panel2:#1C2637;--line:#2A3648;--text:#EDF2F7;--muted:#94A3B8;--lime:#B7E04A;--lime2:#8FBE2E;--amber:#F5B544;--red:#F87171;--radius:10px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;
+background-image:linear-gradient(rgba(148,163,184,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.045) 1px,transparent 1px);background-size:44px 44px}
+.mono{font-family:"JetBrains Mono",monospace}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+/* Sidebar */
+aside{background:#0D1420;border-right:1px solid var(--line);padding:26px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:8px}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.brand img{width:48px;height:48px;border-radius:10px}
+.brand b{font-family:"Space Grotesk";font-size:19px;line-height:1.15;display:block}
+.brand b span{color:var(--lime)}
+.brand small{color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.nav a{display:flex;gap:10px;align-items:center;color:var(--muted);text-decoration:none;padding:11px 12px;border-radius:8px;font-weight:600;font-size:14px;border-left:3px solid transparent}
+.nav a:hover{color:var(--text);background:var(--panel)}
+.nav a.on{color:var(--lime);background:rgba(183,224,74,.08);border-left-color:var(--lime)}
+.side-foot{margin-top:auto;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+.side-foot a{color:var(--lime);text-decoration:none}
+main{padding:34px clamp(18px,4vw,48px) 60px;max-width:1180px;width:100%;margin:0 auto}
+.hero{position:relative;margin-bottom:26px}
+.kicker{font-family:"JetBrains Mono";color:var(--lime);font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+h1{font-family:"Space Grotesk";font-size:clamp(34px,5vw,56px);line-height:1.02;margin:10px 0}
+h1 span{color:var(--lime)}
+.hero p{color:var(--muted);max-width:640px;margin:0}
+.chips{position:absolute;right:0;top:6px;display:flex;gap:10px}
+.fchip{font-family:"JetBrains Mono";font-weight:700;background:var(--panel2);border:1px solid var(--line);color:var(--lime);padding:10px 14px;border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.45);animation:float 5s ease-in-out infinite}
+.fchip:nth-child(2){animation-delay:-2.5s;color:var(--amber)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform-style:preserve-3d;will-change:transform}
+.card h2{font-family:"Space Grotesk";margin:0 0 4px;font-size:21px}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:14px 0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{width:100%;background:#0D1420;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:12px 13px;font:inherit;font-family:"JetBrains Mono";font-size:15px}
+input:focus,select:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 3px rgba(183,224,74,.16)}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.preset{background:#0D1420;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:12px;text-align:left;cursor:pointer;font:inherit}
+.preset b{color:var(--text);display:block;font-size:13px}
+.preset span{font-family:"JetBrains Mono";font-size:12px}
+.preset.on{border-color:var(--lime);color:var(--lime);background:rgba(183,224,74,.07)}
+.preset.on b{color:var(--lime)}
+.check{display:flex;gap:10px;align-items:flex-start;background:#0D1420;border:1px solid var(--line);border-radius:8px;padding:13px;margin-top:16px;cursor:pointer}
+.check input{width:auto;margin-top:3px;accent-color:var(--lime)}
+.check small{color:var(--muted);display:block}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+button.btn{font:inherit;font-weight:700;border-radius:8px;padding:12px 18px;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);box-shadow:0 4px 0 rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
+button.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+button.primary{background:var(--lime);color:#14200A;border-color:var(--lime)}
+.err{display:none;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);color:#FCA5A5;border-radius:8px;padding:12px 14px;margin-top:16px;font-size:14px}
+.ringwrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 4px;perspective:700px}
+.ring{width:210px;height:210px;border-radius:50%;display:grid;place-items:center;position:relative;
+background:conic-gradient(var(--lime) calc(var(--p,0)*1%),#263449 0);
+box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.05);transform:rotateX(8deg)}
+.ring:before{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--panel);box-shadow:inset 0 10px 24px rgba(0,0,0,.55)}
+.ring .val{position:relative;text-align:center}
+.ring .val b{font-family:"JetBrains Mono";font-size:44px;display:block;line-height:1}
+.ring .val small{color:var(--muted);letter-spacing:.18em;font-size:10px;text-transform:uppercase}
+.grade{font-family:"Space Grotesk";font-weight:700;font-size:19px;color:var(--lime)}
+.bar-row{margin:13px 0}
+.bar-row .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.bar-row .lab b{color:var(--text);font-family:"JetBrains Mono"}
+.track{height:10px;background:#0D1420;border-radius:4px;overflow:hidden;margin-top:5px;border:1px solid var(--line)}
+.fill{height:100%;width:0;background:var(--lime);transition:width .9s cubic-bezier(.22,1,.36,1)}
+.fill.amber{background:var(--amber)}.fill.slate{background:#7C93AD}
+.big{font-family:"JetBrains Mono";font-size:30px;font-weight:700;color:var(--lime)}
+.note{color:var(--muted);font-size:13px}
+.warn{color:var(--amber);font-weight:600}
+input[type=range]{accent-color:var(--lime);padding:0;border:0;background:transparent;box-shadow:none}
+section{margin-top:22px}
+.tier{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#0D1420;border:1px solid var(--line);border-radius:8px;padding:15px 16px;margin-top:10px}
+.tier b{font-family:"Space Grotesk"}
+.tier small{color:var(--muted);display:block}
+.badge{font-family:"JetBrains Mono";font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.b-likely{background:rgba(183,224,74,.14);color:var(--lime);border:1px solid rgba(183,224,74,.45)}
+.b-border{background:rgba(245,181,68,.13);color:var(--amber);border:1px solid rgba(245,181,68,.45)}
+.b-tough{background:rgba(248,113,113,.12);color:#FCA5A5;border:1px solid rgba(248,113,113,.4)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+td.num{font-family:"JetBrains Mono";font-weight:700;color:var(--lime)}
+.del{background:none;border:0;color:var(--red);cursor:pointer;font:inherit}
+footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:20px}
+footer a{color:var(--lime);text-decoration:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:var(--lime);color:#14200A;font-weight:700;padding:12px 20px;border-radius:8px;transition:transform .35s;z-index:9}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.nav{display:flex;flex-wrap:wrap}.side-foot{display:none}.grid{grid-template-columns:1fr}.chips{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<div class="layout">
+<aside>
+ <div class="brand"><img src="logo.png" alt="IkramiFy Merit Calculator logo"><div><b>IkramiFy <span>Merit</span></b><small>Calculator</small></div></div>
+ <nav class="nav">
+  <a href="#calc" class="on">▦ Aggregate</a><a href="#reverse">◎ Reverse Target</a>
+  <a href="#chance">⬢ Chance Estimator</a><a href="#compare">≣ Compare</a>
+ </nav>
+ <div class="side-foot">Estimate only — always verify your university's official formula &amp; merit lists.<br><br>Built by <a href="https://github.com/Ikramify">Ikramullah Soomro</a></div>
+</aside>
+<main>
+ <div class="hero">
+  <div class="kicker">// Admission Season Tool</div>
+  <h1>Know your merit.<br><span>Before the list drops.</span></h1>
+  <p>Enter Matric, Inter and entry-test marks, pick a formula pattern, and see your aggregate, what entry score you still need, and where you stand.</p>
+  <div class="chips"><div class="fchip">85.42%</div><div class="fchip">+20 Hafiz</div></div>
+ </div>
+
+ <div class="grid" id="calc">
+  <div class="card tilt">
+   <h2>Your Marks</h2><p class="sub">Obtained / total for each stage. Entry test is optional for no-test formulas.</p>
+   <div class="row"><div><label>Matric Obtained</label><input id="mObt" type="number" placeholder="990"></div>
+   <div><label>Matric Total</label><input id="mTot" type="number" placeholder="1100"></div></div>
+   <div class="row"><div><label>Inter Obtained</label><input id="iObt" type="number" placeholder="980"></div>
+   <div><label>Inter Total</label><input id="iTot" type="number" placeholder="1100"></div></div>
+   <div class="row"><div><label>Entry Test Obtained</label><input id="eObt" type="number" placeholder="150"></div>
+   <div><label>Entry Test Total</label><input id="eTot" type="number" placeholder="200"></div></div>
+   <label class="check"><input type="checkbox" id="hafiz"><span><b>Hafiz-e-Quran bonus</b><small>Adds +20 marks to Inter obtained (capped at total) where applicable. Verify with your university.</small></span></label>
+   <label>Formula Pattern — common patterns, verify official formula</label>
+   <div class="presets" id="presets"></div>
+   <div class="row" id="customRow" style="display:none">
+    <div><label>Matric %</label><input id="cwM" type="number" value="10"></div>
+    <div><label>Inter %</label><input id="cwI" type="number" value="40"></div>
+    <div><label>Entry %</label><input id="cwE" type="number" value="50"></div>
+   </div>
+   <div class="err" id="err"></div>
+   <div class="btns">
+    <button class="btn primary" id="calcBtn">Calculate Aggregate</button>
+    <button class="btn" id="demoBtn">Demo Fill</button>
+    <button class="btn" id="resetBtn">Reset</button>
+   </div>
+  </div>
+
+  <div class="card tilt">
+   <h2>Aggregate Result</h2><p class="sub">Weighted contribution of each stage.</p>
+   <div class="ringwrap"><div class="ring" id="ring"><div class="val"><b id="aggVal">0.00</b><small>Aggregate %</small></div></div>
+   <div class="grade" id="grade">Enter marks to calculate</div></div>
+   <div id="breakdown"></div>
+   <div class="btns">
+    <button class="btn" id="copyBtn">Copy Result</button>
+    <button class="btn" id="dlBtn">Download Report</button>
+    <button class="btn" id="saveBtn">Save Scenario</button>
+   </div>
+  </div>
+ </div>
+
+ <section class="grid" id="reverse">
+  <div class="card">
+   <h2>Reverse Calculator</h2><p class="sub">How much entry-test score do you need for your target aggregate?</p>
+   <label>Target Aggregate %</label><input id="target" type="number" value="85" step="0.1">
+   <div class="btns"><button class="btn primary" id="revBtn">Find Required Entry Score</button></div>
+   <p id="revOut" class="note" style="margin-top:16px">Uses your Matric/Inter marks and selected formula above.</p>
+  </div>
+  <div class="card">
+   <h2>What-If: Entry Test</h2><p class="sub">Slide entry marks and watch aggregate move live.</p>
+   <label>Entry Marks: <span class="mono" id="sliderVal" style="color:var(--lime)">—</span></label>
+   <input type="range" id="slider" min="0" max="200" value="150">
+   <p class="note">Live aggregate</p><div class="big" id="whatIf">—</div>
+  </div>
+ </section>
+
+ <section class="card" id="chance">
+  <h2>University Chance Estimator</h2>
+  <p class="sub">Generic program tiers with typical closing-merit ranges. <span class="warn">ESTIMATE ONLY</span> — actual merit varies by university, program, year and quota. Always verify official merit lists.</p>
+  <div id="tiers"></div>
+ </section>
+
+ <section class="card" id="compare">
+  <h2>Compare Scenarios</h2><p class="sub">Save up to 3 scenarios (stored in your browser) and compare side by side.</p>
+  <div id="compareOut"><p class="note">No saved scenarios yet. Calculate, then press “Save Scenario”.</p></div>
+ </section>
+
+ <footer>
+  <b style="color:var(--text)">IkramiFy Merit Calculator</b> — estimate tool only; verify official university formulas and merit lists before applying.<br>
+  Built by Ikramullah Soomro ·
+  <a href="https://github.com/Ikramify">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/ikram-somro-830501390">LinkedIn</a> ·
+  <a href="https://linktr.ee/ikramportfolio">Portfolio</a> ·
+  <a href="mailto:ikramifystudio@gmail.com">ikramifystudio@gmail.com</a>
+ </footer>
+</main></div>
+<div class="toast" id="toast">Copied</div>
+<script>
+/*ENGINE_START*/
+const PRESETS=[
+ {id:'A',name:'A · Engineering',desc:'10 / 40 / 50',w:{m:10,i:40,e:50}},
+ {id:'B',name:'B · Balanced',desc:'25 / 25 / 50',w:{m:25,i:25,e:50}},
+ {id:'C',name:'C · No Entry Test',desc:'30 / 70 / 0',w:{m:30,i:70,e:0}},
+ {id:'D',name:'D · Inter Heavy',desc:'20 / 80 / 0',w:{m:20,i:80,e:0}},
+ {id:'E',name:'E · Custom',desc:'your weights',w:null}
+];
+const TIERS=[
+ {name:'Top-tier CS / Engineering',range:'85%+',min:85},
+ {name:'Competitive Engineering / CS',range:'78–85%',min:78},
+ {name:'Good Public University Programs',range:'70–78%',min:70},
+ {name:'General BS Programs',range:'60–70%',min:60},
+ {name:'Less Competitive / Private Options',range:'50–60%',min:50}
+];
+function pct(obt,tot){return tot>0?obt/tot*100:0}
+function validateMarks(m,i,e){
+ const pairs=[['Matric',m],['Inter',i],['Entry test',e]];
+ for(const [n,x] of pairs){ if(x==null) continue;
+  if(!(x.tot>0)) return n+' total must be greater than 0.';
+  if(x.obt<0) return n+' obtained cannot be negative.';
+  if(x.obt>x.tot) return n+' obtained cannot exceed total.';}
+ return null;
+}
+function validateWeights(w){
+ if(!w||[w.m,w.i,w.e].some(v=>v==null||isNaN(v)||v<0)) return 'Weights must be 0 or more.';
+ if(Math.abs(w.m+w.i+w.e-100)>0.001) return 'Custom weights must total exactly 100 (currently '+(w.m+w.i+w.e)+').';
+ return null;
+}
+function aggregate(m,i,e,w,hafiz){
+ const iObt=hafiz?Math.min(i.tot,i.obt+20):i.obt;
+ const mp=pct(m.obt,m.tot),ip=pct(iObt,i.tot),ep=e?pct(e.obt,e.tot):0;
+ const parts={m:mp*w.m/100,i:ip*w.i/100,e:ep*w.e/100};
+ return {mp,ip,ep,parts,total:parts.m+parts.i+parts.e,iObtUsed:iObt};
+}
+function requiredEntry(m,i,w,hafiz,target,entryTotal){
+ if(w.e<=0) return {error:'Selected formula has no entry-test weight.'};
+ const iObt=hafiz?Math.min(i.tot,i.obt+20):i.obt;
+ const fixed=pct(m.obt,m.tot)*w.m/100+pct(iObt,i.tot)*w.i/100;
+ const needPct=(target-fixed)/w.e*100;
+ if(needPct>100) return {impossible:true,needPct,fixed,max:fixed+w.e};
+ if(needPct<=0) return {already:true,needPct:0,needMarks:0,fixed};
+ return {needPct,needMarks:needPct/100*(entryTotal||100),fixed};
+}
+function gradeFor(a){return a>=85?'Excellent — top merit range':a>=78?'Strong — competitive range':a>=70?'Good — solid chances':a>=60?'Fair — general programs':a>=50?'Borderline — keep options open':'Below typical merit — consider alternatives'}
+function chanceFor(a,min){return a>=min+2?'Likely':a>=min-3?'Borderline':'Tough'}
+/*ENGINE_END*/
+const $=id=>document.getElementById(id);
+let preset='A',last=null;
+const presetsEl=$('presets');
+PRESETS.forEach(p=>{const b=document.createElement('button');b.className='preset'+(p.id==='A'?' on':'');b.dataset.id=p.id;
+ b.innerHTML='<b>'+p.name+'</b><span>'+p.desc+'</span>';
+ b.onclick=()=>{preset=p.id;document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('on',x.dataset.id===p.id));
+  $('customRow').style.display=p.id==='E'?'grid':'none';calculate(false)};
+ presetsEl.appendChild(b)});
+function num(id){const v=parseFloat($(id).value);return isNaN(v)?null:v}
+function weights(){ if(preset!=='E')return PRESETS.find(p=>p.id===preset).w;
+ return {m:num('cwM'),i:num('cwI'),e:num('cwE')}}
+function readMarks(){
+ const m={obt:num('mObt'),tot:num('mTot')},i={obt:num('iObt'),tot:num('iTot')};
+ const eo=num('eObt'),et=num('eTot');
+ const e=(eo==null&&et==null)?null:{obt:eo||0,tot:et||0};
+ return {m,i,e};
+}
+function showErr(msg){const el=$('err');el.style.display=msg?'block':'none';el.textContent=msg||''}
+function animateRing(target){
+ const ring=$('ring'),val=$('aggVal');let cur=parseFloat(ring.style.getPropertyValue('--p'))||0;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced){ring.style.setProperty('--p',target);val.textContent=target.toFixed(2);return}
+ const t0=performance.now();
+ (function step(t){const k=Math.min(1,(t-t0)/900),ease=1-Math.pow(1-k,3),v=cur+(target-cur)*ease;
+  ring.style.setProperty('--p',v);val.textContent=v.toFixed(2);
+  if(k<1)requestAnimationFrame(step)})(t0);
+}
+function calculate(announce=true){
+ const {m,i,e}=readMarks(),w=weights(),hafiz=$('hafiz').checked;
+ if(m.obt==null||m.tot==null||i.obt==null||i.tot==null){if(announce)showErr('Please enter Matric and Inter obtained/total marks.');return null}
+ let err=validateMarks(m,i,e)||validateWeights(w);
+ if(!err&&w.e>0&&!e)err='Selected formula needs entry-test marks.';
+ if(err){showErr(err);return null}
+ showErr('');
+ const r=aggregate(m,i,e,w,hafiz);
+ last={m,i,e,w,hafiz,preset,r,when:new Date().toLocaleString()};
+ animateRing(r.total);
+ $('grade').textContent=gradeFor(r.total);
+ const rows=[['Matric',r.mp,r.parts.m,w.m,'slate'],['Inter'+(hafiz?' (+20 Hafiz)':''),r.ip,r.parts.i,w.i,'amber'],['Entry Test',r.ep,r.parts.e,w.e,'']];
+ $('breakdown').innerHTML=rows.map(x=>'<div class="bar-row"><div class="lab"><span>'+x[0]+' · '+x[1].toFixed(2)+'% × '+x[3]+'% weight</span><b>+'+x[2].toFixed(2)+'</b></div><div class="track"><div class="fill '+x[4]+'" style="width:'+Math.min(100,x[1])+'%"></div></div></div>').join('');
+ renderTiers(r.total);syncSlider();
+ return last;
+}
+function renderTiers(a){
+ $('tiers').innerHTML=TIERS.map(t=>{const c=chanceFor(a,t.min);
+  const cls=c==='Likely'?'b-likely':c==='Borderline'?'b-border':'b-tough';
+  return '<div class="tier"><div><b>'+t.name+'</b><small>Typical closing merit '+t.range+' (estimate)</small></div><span class="badge '+cls+'">'+c+'</span></div>'}).join('');
+}
+renderTiers(0);
+function syncSlider(){
+ const {e}=readMarks();const tot=e&&e.tot>0?e.tot:200;
+ const s=$('slider');s.max=tot;if(e)s.value=e.obt;
+ $('sliderVal').textContent=s.value+' / '+tot;whatIf();
+}
+function whatIf(){
+ const {m,i}=readMarks(),w=weights();
+ if(m.obt==null||i.obt==null||validateWeights(w)){$('whatIf').textContent='—';return}
+ const tot=parseFloat($('slider').max)||200,obt=parseFloat($('slider').value)||0;
+ $('sliderVal').textContent=obt+' / '+tot;
+ const r=aggregate(m,i,{obt,tot},w,$('hafiz').checked);
+ $('whatIf').textContent=r.total.toFixed(2)+'%';
+}
+$('slider').addEventListener('input',whatIf);
+$('calcBtn').onclick=()=>calculate(true);
+$('demoBtn').onclick=()=>{$('mObt').value=990;$('mTot').value=1100;$('iObt').value=980;$('iTot').value=1100;
+ $('eObt').value=150;$('eTot').value=200;$('hafiz').checked=false;calculate(true);toast('Demo loaded')};
+$('resetBtn').onclick=()=>{['mObt','mTot','iObt','iTot','eObt','eTot'].forEach(id=>$(id).value='');
+ $('hafiz').checked=false;last=null;animateRing(0);$('grade').textContent='Enter marks to calculate';
+ $('breakdown').innerHTML='';renderTiers(0);showErr('')};
+$('revBtn').onclick=()=>{
+ const {m,i,e}=readMarks(),w=weights(),target=num('target');
+ if(m.obt==null||i.obt==null||target==null){$('revOut').textContent='Enter Matric/Inter marks and a target first.';return}
+ const err=validateMarks(m,i,null)||validateWeights(w);
+ if(err){$('revOut').textContent=err;return}
+ const r=requiredEntry(m,i,w,$('hafiz').checked,target,e?e.tot:100);
+ if(r.error)$('revOut').innerHTML='<span class="warn">'+r.error+'</span>';
+ else if(r.impossible)$('revOut').innerHTML='<span class="warn">Impossible:</span> even 100% in entry test gives max <b class="mono">'+r.max.toFixed(2)+'%</b> aggregate (need '+r.needPct.toFixed(1)+'% entry). Lower the target or improve Inter/Matric improvement exams.';
+ else if(r.already)$('revOut').innerHTML='Already there — your Matric+Inter contribution (<b class="mono">'+r.fixed.toFixed(2)+'</b>) meets the target even with 0 entry marks.';
+ else $('revOut').innerHTML='You need <span class="big">'+r.needMarks.toFixed(1)+'</span> entry marks (<b class="mono">'+r.needPct.toFixed(2)+'%</b>) to reach <b class="mono">'+target.toFixed(2)+'%</b> aggregate.';
+};
+function reportText(){
+ if(!last)return '';
+ const r=last.r;
+ return 'IkramiFy Merit Calculator\nAggregate: '+r.total.toFixed(2)+'% ('+gradeFor(r.total)+')\n'+
+ 'Matric: '+r.mp.toFixed(2)+'% (contribution +'+r.parts.m.toFixed(2)+')\n'+
+ 'Inter: '+r.ip.toFixed(2)+'% (contribution +'+r.parts.i.toFixed(2)+')\n'+
+ 'Entry: '+r.ep.toFixed(2)+'% (contribution +'+r.parts.e.toFixed(2)+')\n'+
+ 'Formula weights M/I/E: '+last.w.m+'/'+last.w.i+'/'+last.w.e+'\nEstimate only — verify official university formula.\nhttps://ikramify.github.io/ikramify-merit-calculator/';
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('copyBtn').onclick=async()=>{if(!calculate(false)){toast('Calculate first');return}
+ try{await navigator.clipboard.writeText(reportText());toast('Result copied')}catch(e){toast('Copy blocked by browser')}};
+$('dlBtn').onclick=()=>{if(!calculate(false)){toast('Calculate first');return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([reportText()],{type:'text/plain'}));
+ a.download='ikramify-merit-report.txt';a.click();URL.revokeObjectURL(a.href)};
+const KEY='ikramify-merit-scenarios';
+function scenarios(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function renderCompare(){
+ const s=scenarios();
+ if(!s.length){$('compareOut').innerHTML='<p class="note">No saved scenarios yet. Calculate, then press “Save Scenario”.</p>';return}
+ $('compareOut').innerHTML='<table><tr><th>#</th><th>Aggregate</th><th>Matric %</th><th>Inter %</th><th>Entry %</th><th>Formula</th><th></th></tr>'+
+ s.map((x,idx)=>'<tr><td>'+(idx+1)+'</td><td class="num">'+x.total.toFixed(2)+'%</td><td>'+x.mp.toFixed(1)+'</td><td>'+x.ip.toFixed(1)+'</td><td>'+x.ep.toFixed(1)+'</td><td class="mono">'+x.w.m+'/'+x.w.i+'/'+x.w.e+'</td><td><button class="del" data-i="'+idx+'">Delete</button></td></tr>').join('')+'</table>';
+ document.querySelectorAll('.del').forEach(b=>b.onclick=()=>{const arr=scenarios();arr.splice(+b.dataset.i,1);
+  localStorage.setItem(KEY,JSON.stringify(arr));renderCompare()});
+}
+$('saveBtn').onclick=()=>{if(!calculate(false)){toast('Calculate first');return}
+ const arr=scenarios();if(arr.length>=3){toast('Max 3 scenarios — delete one');return}
+ arr.push({total:last.r.total,mp:last.r.mp,ip:last.r.ip,ep:last.r.ep,w:last.w});
+ localStorage.setItem(KEY,JSON.stringify(arr));renderCompare();toast('Scenario saved')};
+renderCompare();
+/* subtle 3D tilt */
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelectorAll('.tilt').forEach(card=>{
+  card.addEventListener('mousemove',ev=>{const r=card.getBoundingClientRect();
+   const x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+   card.style.transform='perspective(900px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg)'});
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+ });
+}
+document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>{
+ document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on')});
+</script></body></html>
