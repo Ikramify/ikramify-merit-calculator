@@ -41,4 +41,16 @@ Single-file HTML/CSS/JS, no backend, no tracking. Dark dashboard UI with Space G
 
 ## Developer
 **Ikramullah Soomro** — IkramiFy
-[GitHub](https://github.com/Ikramify) · [LinkedIn](https://www.linkedin.com/in/ikram-somro-830501390) · [Portfolio](https://linktr.ee/ikramportfolio) · ikramifystudio@gmail.com
+[GitHub](https://github.com/Ikramify) · [LinkedIn](https://www.linkedin.com/in/ikramullah-soomro/) · [Portfolio](https://linktr.ee/ikramportfolio) · ikramifystudio@gmail.com
+
+## Contact
+
+**Ikramullah Soomro** — DevOps Engineer @ IkramiFy
+
+- **Email:** [ikramifystudio@gmail.com](mailto:ikramifystudio@gmail.com)
+- **WhatsApp:** [+92 301 0226151](https://wa.me/923010226151)
+- **LinkedIn:** https://www.linkedin.com/in/ikramullah-soomro/
+- **GitHub:** https://github.com/Ikramify
+- **Portfolio:** https://linktr.ee/ikramportfolio
+
+For a project, collaboration or client order, contact Ikramullah Soomro directly by email or WhatsApp.
